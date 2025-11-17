@@ -1,0 +1,67 @@
+# ========================================
+# OCR Devanagari Configuration
+# ========================================
+
+# Data paths (use relative paths for portability)
+data_root: "./data"
+images_dir: "./data/images"
+charset_path: "./charset.txt"
+model_save_dir: "./checkpoints"
+log_dir: "./logs"
+
+# ========================================
+# Model Architecture
+# ========================================
+num_channels: 1               # Grayscale
+num_classes: 200              # Will be auto-calculated, placeholder value
+hidden_size: 256              # BiLSTM hidden size
+img_height: 32
+img_width: 256                # Can handle variable-length text with padding
+
+# ========================================
+# Training Hyperparameters (Optimized)
+# ========================================
+batch_size: 32                # Increased for stable CTC loss
+epochs: 50                    # More epochs to observe overfitting progression
+learning_rate: 0.001          # Standard Adam LR for OCR
+lr_scheduler: "reduce_on_plateau"  # LR scheduler type
+lr_factor: 0.5                # Reduce LR by 0.5 when validation loss plateaus
+lr_patience: 5                # Wait 5 epochs before reducing LR
+min_lr: 1e-6                  # Minimum learning rate threshold
+
+# ========================================
+# Optimizer & Training
+# ========================================
+optimizer: "adam"
+weight_decay: 1e-5            # L2 regularization
+gradient_clip_max_norm: 5.0   # Prevent exploding gradients
+warmup_epochs: 2              # Linear warmup for first 2 epochs
+
+# ========================================
+# Data Split
+# ========================================
+train_split: 0.7              # 70% training
+val_split: 0.15               # 15% validation
+test_split: 0.15              # 15% testing
+random_seed: 42               # For reproducibility
+
+# ========================================
+# Early Stopping & Checkpointing
+# ========================================
+early_stopping_patience: 15   # Stop if val_loss doesn't improve for 15 epochs
+save_best_model: true
+save_checkpoint_every_epoch: 5  # Save checkpoint every 5 epochs for debugging
+
+# ========================================
+# Data Augmentation
+# ========================================
+use_augmentation: true
+augmentation_prob: 0.5        # 50% chance to apply augmentation per image
+
+# ========================================
+# Logging & Visualization
+# ========================================
+log_frequency: 10             # Log metrics every 10 batches
+use_tensorboard: false        # Set to true if using TensorBoard
+plot_loss_curve: true         # Save loss curve after training
+plot_predictions: true        # Visualize sample predictions

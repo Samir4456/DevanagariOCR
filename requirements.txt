@@ -1,0 +1,20 @@
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0                # optional but recommended for full torch ecosystem
+datasets                  # HuggingFace datasets
+transformers              # if you plan any tokenizer/feature extractor use
+trdg                      # TextRecognitionDataGenerator
+Pillow>=8.0.0
+numpy>=1.20.0
+pyyaml>=5.4.0
+opencv-python             # image processing (essential for OCR pre/post processing)
+tqdm>=4.60.0                    # progress bars for training
+matplotlib>=3.5.0               # dataset visualization
+scikit-learn              # for evaluation metrics
+albumentations            # high-quality image augmentation
+python-dotenv  
+ipywidgets                # for better displays in Jupyter notebooks
+huggingface_hub>=0.14.0   # for faster downloads from huggingface hub
+editdistance>=0.5.3       # for CER/WER calculation (NEW - required)
+tensorboard>=2.10.0       # optional: for TensorBoard logging
+  
